@@ -27,21 +27,20 @@ function isElementVisible(el) {
     );
 }
 
-// If not in iframe
-if (window.self === window.top) {
-    setInterval(function () {
-        chrome.storage.sync.get({
-            eventShowSearchBar: false
-        }, settings => {
-            if (settings.eventShowSearchBar === true) {
-                chrome.storage.sync.set({
-                    eventShowSearchBar: false
-                });
-                slInit();
-            }
-        });
-    }, 500);
-}
+// Listen for messages from background script
+browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.action === 'showSearchBar') {
+        slInit();
+    }
+});
+
+// Get activate key from background script
+let activateKey = '17'; // Default
+browser.runtime.sendMessage({ action: 'getActivateKey' }).then((response) => {
+    if (response && response.activateKey) {
+        activateKey = response.activateKey;
+    }
+});
 
 document.onmousedown = function (e) {
     lastKey = null;
@@ -55,9 +54,9 @@ document.addEventListener("visibilitychange", event => {
 })
 
 document.onkeydown=function(e){
-    chrome.storage.sync.get({
+    browser.storage.sync.get({
         activateKey: '91'
-    }, items => {
+    }).then(items => {
         activateKey = parseInt(items.activateKey);
     });
 
@@ -109,16 +108,15 @@ function slInit() {
      * If in iframe
      */
     if (window.self !== window.top) {
-        chrome.storage.sync.set({
-            eventShowSearchBar: true
-        });
+        // Trigger search bar directly instead of using storage events
+        slInit();
     }
     /**
      * If outside iframe and tab is active
      */
     else if (!document.hidden) {
 
-        chrome.storage.sync.get(settings => {
+        browser.storage.sync.get().then(settings => {
             let latestUsedShortcuts = settings["latestUsedShortcuts"] ? settings["latestUsedShortcuts"] : [];
             showSearchBar();
             setShortcuts(latestUsedShortcuts);
@@ -229,7 +227,7 @@ function setLatestUsedShortcuts(element) {
         return;
     }
 
-    chrome.storage.sync.get(settings => {
+    browser.storage.sync.get().then(settings => {
         let latestUsedShortcuts = settings["latestUsedShortcuts"] ? settings["latestUsedShortcuts"] : [];
         let newLatestUsedShortcuts = [];
 
@@ -242,7 +240,7 @@ function setLatestUsedShortcuts(element) {
         newLatestUsedShortcuts.push(getTitleFromElement(element).toLowerCase());
 
         latestUsedShortcuts = newLatestUsedShortcuts;
-        chrome.storage.sync.set({latestUsedShortcuts});
+        browser.storage.sync.set({latestUsedShortcuts});
     });
 }
 

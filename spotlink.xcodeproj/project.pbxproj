@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5DB6C6167B282990525E45A0 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5E1872BAD4D76FF866141B /* ViewController.swift */; };
+		691937BF51132380D92C919C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1971E098942AC6D0E8D5B00E /* AppDelegate.swift */; };
+		8F6F29C429FE94FE54217625 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C32D72C2A051AE292132F88 /* SafariWebExtensionHandler.swift */; };
+		BC37F541DCB124957E17F465 /* spotlink-extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 213905B3762BE003D765490A /* spotlink-extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E2E77098078B369BD8474ECC /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2C28AFB2880582606C164091 /* Main.storyboard */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		82A082B803876304DE640820 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 02D5633B54388431346F5568 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC016D8E30842A50D92DA3C0;
+			remoteInfo = "spotlink-extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0A2A228B27481E0981D15594 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BC37F541DCB124957E17F465 /* spotlink-extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		09D6B5D7F35AAAEF02DC87C6 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		1971E098942AC6D0E8D5B00E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1C32D72C2A051AE292132F88 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		213905B3762BE003D765490A /* spotlink-extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "spotlink-extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A5E1872BAD4D76FF866141B /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		5999ADE4B0A96E1CACC2FD06 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7B0212B96FA0E5D18FCFF59B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		90EE11AA12B0511C5BB9B71E /* spotlink-extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "spotlink-extension.entitlements"; sourceTree = "<group>"; };
+		B6B825CBC5E9D81FB501DB03 /* spotlink.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = spotlink.entitlements; sourceTree = "<group>"; };
+		EDEFD45E7560D3C0894213F7 /* spotlink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = spotlink.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		23B6CF010D4CE04078B1140C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1971E098942AC6D0E8D5B00E /* AppDelegate.swift */,
+				5999ADE4B0A96E1CACC2FD06 /* Info.plist */,
+				2C28AFB2880582606C164091 /* Main.storyboard */,
+				B6B825CBC5E9D81FB501DB03 /* spotlink.entitlements */,
+				2A5E1872BAD4D76FF866141B /* ViewController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7AD5BA5ADF5267525543EB31 = {
+			isa = PBXGroup;
+			children = (
+				839BC64CAF4135BA17A6ABC1 /* Sources */,
+				AD0CCD7E11CBF36F46992EBF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		839BC64CAF4135BA17A6ABC1 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				23B6CF010D4CE04078B1140C /* App */,
+				B89D3C7C785D51653775DFE5 /* Extension */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		AD0CCD7E11CBF36F46992EBF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				213905B3762BE003D765490A /* spotlink-extension.appex */,
+				EDEFD45E7560D3C0894213F7 /* spotlink.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B89D3C7C785D51653775DFE5 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				7B0212B96FA0E5D18FCFF59B /* Info.plist */,
+				1C32D72C2A051AE292132F88 /* SafariWebExtensionHandler.swift */,
+				90EE11AA12B0511C5BB9B71E /* spotlink-extension.entitlements */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3A6030BAA75B8955B3C80300 /* spotlink */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7AC0B4A2FA837E8E47A390A1 /* Build configuration list for PBXNativeTarget "spotlink" */;
+			buildPhases = (
+				D7F9E971C6EBA337F61C927C /* Sources */,
+				C22D1E0675D4E22BA7BA64EC /* Resources */,
+				0A2A228B27481E0981D15594 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				61F51D241BA1ABB3FE12F3B7 /* PBXTargetDependency */,
+			);
+			name = spotlink;
+			packageProductDependencies = (
+			);
+			productName = spotlink;
+			productReference = EDEFD45E7560D3C0894213F7 /* spotlink.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DC016D8E30842A50D92DA3C0 /* spotlink-extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48C2D309450902E8A57B4956 /* Build configuration list for PBXNativeTarget "spotlink-extension" */;
+			buildPhases = (
+				536B97EBACA244FBA9A4DCD7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "spotlink-extension";
+			packageProductDependencies = (
+			);
+			productName = "spotlink-extension";
+			productReference = 213905B3762BE003D765490A /* spotlink-extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		02D5633B54388431346F5568 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = A79081CE18ADCCB9551F2743 /* Build configuration list for PBXProject "spotlink" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7AD5BA5ADF5267525543EB31;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3A6030BAA75B8955B3C80300 /* spotlink */,
+				DC016D8E30842A50D92DA3C0 /* spotlink-extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C22D1E0675D4E22BA7BA64EC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2E77098078B369BD8474ECC /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		536B97EBACA244FBA9A4DCD7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F6F29C429FE94FE54217625 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7F9E971C6EBA337F61C927C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				691937BF51132380D92C919C /* AppDelegate.swift in Sources */,
+				5DB6C6167B282990525E45A0 /* ViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		61F51D241BA1ABB3FE12F3B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DC016D8E30842A50D92DA3C0 /* spotlink-extension */;
+			targetProxy = 82A082B803876304DE640820 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		2C28AFB2880582606C164091 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				09D6B5D7F35AAAEF02DC87C6 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0629A9C624CF7F9219C01731 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/App/spotlink.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework SafariServices",
+					"-framework WebKit",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spotlink.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		28BC6BB09DDE62E779763D0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		303FFB1C4919D98CF6037640 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		958D13B8104D1335D88D5EEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Sources/Extension/spotlink-extension.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Sources/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spotlink.app.extension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		CBC32AFE7ED4A35018F34520 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sources/App/spotlink.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework SafariServices",
+					"-framework WebKit",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spotlink.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E23706093298F1F112A4D8CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Sources/Extension/spotlink-extension.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Sources/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spotlink.app.extension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		48C2D309450902E8A57B4956 /* Build configuration list for PBXNativeTarget "spotlink-extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E23706093298F1F112A4D8CD /* Debug */,
+				958D13B8104D1335D88D5EEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7AC0B4A2FA837E8E47A390A1 /* Build configuration list for PBXNativeTarget "spotlink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CBC32AFE7ED4A35018F34520 /* Debug */,
+				0629A9C624CF7F9219C01731 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A79081CE18ADCCB9551F2743 /* Build configuration list for PBXProject "spotlink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				303FFB1C4919D98CF6037640 /* Debug */,
+				28BC6BB09DDE62E779763D0F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 02D5633B54388431346F5568 /* Project object */;
+}

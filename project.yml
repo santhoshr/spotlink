@@ -1,0 +1,52 @@
+name: spotlink
+options:
+  bundleIdPrefix: com.spotlink
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "10.14"
+
+targets:
+  spotlink:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/App
+    resources:
+      - Sources/App/Base.lproj
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.spotlink.app
+      INFOPLIST_FILE: Sources/App/Info.plist
+      CODE_SIGN_ENTITLEMENTS: Sources/App/spotlink.entitlements
+      ENABLE_HARDENED_RUNTIME: true
+      OTHER_LDFLAGS:
+        - "-framework SafariServices"
+        - "-framework WebKit"
+    dependencies:
+      - target: spotlink-extension
+        embed: true
+
+  spotlink-extension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources/Extension
+    resources:
+      - path: manifest.json
+        name: manifest.json
+      - path: script.js
+        name: script.js
+      - path: style.css
+        name: style.css
+      - path: options.html
+        name: options.html
+      - path: options.js
+        name: options.js
+      - path: background.js
+        name: background.js
+      - path: media
+        name: media
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.spotlink.app.extension
+      INFOPLIST_FILE: Sources/Extension/Info.plist
+      CODE_SIGN_ENTITLEMENTS: Sources/Extension/spotlink-extension.entitlements
+      SKIP_INSTALL: true

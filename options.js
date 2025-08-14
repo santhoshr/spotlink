@@ -1,8 +1,8 @@
-// Saves options to chrome.storage
+// Saves options to browser.storage
 function save_options() {
-    chrome.storage.sync.set({
+    browser.storage.sync.set({
         activateKey: document.getElementById('activate_key').value
-    }, function() {
+    }).then(function() {
         // Update status to let user know options were saved.
         let status = document.getElementById('status');
         status.textContent = 'Options saved';
@@ -14,16 +14,16 @@ function save_options() {
 }
 
 // Restores select box and checkbox state using the preferences
-// stored in chrome.storage.
+// stored in browser.storage.
 function restore_options() {
 
     document.getElementById('key_press').addEventListener('click', function () {
         document.getElementById('status').textContent = 'Now press a key';
     });
 
-    chrome.storage.sync.get({
+    browser.storage.sync.get({
         activateKey: '17'
-    }, function(items) {
+    }).then(function(items) {
         document.getElementById('activate_key').value = items.activateKey;
     });
 }
