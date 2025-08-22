@@ -4,12 +4,12 @@
   "description": "Navigate the internet without using your mouse. Type to search on the page and to open the link. Spotlink remember your choice and the next time it will be suggested earlier.",
   "manifest_version": 3,
   "icons": {
-    "16": "media/sl_icon/res/mipmap-mdpi/sl_icon.png",
-    "48": "media/sl_icon/res/mipmap-mdpi/sl_icon.png",
-    "128": "media/sl_icon/res/mipmap-xxxhdpi/sl_icon.png"
+    "16": "sl_icon/res/mipmap-mdpi/sl_icon.png",
+    "48": "sl_icon/res/mipmap-mdpi/sl_icon.png",
+    "128": "sl_icon/res/mipmap-xxxhdpi/sl_icon.png"
   },
   "action": {
-    "default_icon": "media/sl_icon/res/mipmap-mdpi/sl_icon.png"
+    "default_icon": "sl_icon/res/mipmap-mdpi/sl_icon.png"
   },
   "content_scripts": [
     {

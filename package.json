@@ -1,0 +1,29 @@
+{
+  "name": "spotlink-extension",
+  "version": "3.8.7",
+  "description": "Navigate the internet without using your mouse. Type to search on the page and to open the link. Spotlink remembers your choice and the next time it will be suggested earlier.",
+  "scripts": {
+    "build": "./build.sh",
+    "build:win": "build.bat",
+    "clean": "rm -rf build dist",
+    "version": "npm version patch && npm run build"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "firefox-addon",
+    "mouseless-browsing",
+    "keyboard-navigation",
+    "accessibility"
+  ],
+  "author": "Spotlink Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/spotlink-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/spotlink-extension/issues"
+  },
+  "homepage": "https://github.com/your-username/spotlink-extension#readme"
+}
