@@ -29,17 +29,23 @@ function isElementVisible(el) {
 
 // If not in iframe
 if (window.self === window.top) {
-    setInterval(function () {
-        chrome.storage.sync.get({
-            eventShowSearchBar: false
-        }, settings => {
+    console.log('[SPOTLINK DEBUG] Setting up storage polling interval (main frame)');
+    setInterval(async function () {
+        try {
+            const settings = await browserAPI.storage.sync.get({
+                eventShowSearchBar: false
+            });
             if (settings.eventShowSearchBar === true) {
-                chrome.storage.sync.set({
+                console.log('[SPOTLINK DEBUG] 🔔 eventShowSearchBar flag detected - triggering slInit()');
+                await browserAPI.storage.sync.set({
                     eventShowSearchBar: false
                 });
+                console.log('[SPOTLINK DEBUG] Cleared eventShowSearchBar flag');
                 slInit();
             }
-        });
+        } catch (error) {
+            console.error('[SPOTLINK DEBUG] Storage polling error:', error);
+        }
     }, 500);
 }
 
@@ -54,17 +60,39 @@ document.addEventListener("visibilitychange", event => {
     cancelSearchBar();
 })
 
-document.onkeydown=function(e){
-    chrome.storage.sync.get({
-        activateKey: '91'
-    }, items => {
-        activateKey = parseInt(items.activateKey);
+document.onkeydown=async function(e){
+    console.log('[SPOTLINK DEBUG] Key pressed on page');
+    console.log('[SPOTLINK DEBUG] Key event details:', {
+        key: e.key,
+        keyCode: e.keyCode,
+        which: e.which,
+        code: e.code,
+        ctrlKey: e.ctrlKey,
+        metaKey: e.metaKey,
+        shiftKey: e.shiftKey,
+        altKey: e.altKey,
+        target: e.target.tagName,
+        url: window.location.href
     });
+    
+    try {
+        const items = await browserAPI.storage.sync.get({
+            activateKey: '91'
+        });
+        activateKey = parseInt(items.activateKey);
+        console.log('[SPOTLINK DEBUG] Retrieved activateKey from storage:', activateKey);
+    } catch (error) {
+        console.error('[SPOTLINK DEBUG] Storage error:', error);
+        activateKey = 91; // Default fallback
+        console.log('[SPOTLINK DEBUG] Using default activateKey:', activateKey);
+    }
 
     let currentKey = e.which;
+    console.log('[SPOTLINK DEBUG] Current key:', currentKey, 'Last key:', lastKey, 'Activate key:', activateKey);
 
     /* if event is esc */
     if (currentKey === 27) {
+        console.log('[SPOTLINK DEBUG] ESC key pressed - canceling search bar');
         cancelSearchBar();
         lastKey = currentKey;
         return;
@@ -75,16 +103,19 @@ document.onkeydown=function(e){
         currentKey === 40 ||
         currentKey === 38
     ) {
+        console.log('[SPOTLINK DEBUG] Navigation key pressed:', currentKey === 40 ? 'DOWN' : 'UP');
         let currentSelectedItem = document.querySelector('input[name="sl_choice"]:checked').parentElement;
 
         /* up */
         if (currentKey === 40 && null !== currentSelectedItem.nextSibling) {
+            console.log('[SPOTLINK DEBUG] Moving selection DOWN');
             let radioUp = currentSelectedItem.nextSibling.querySelector('input[name="sl_choice"]');
             radioUp.checked = true;
         }
 
         /* down */
         if (currentKey === 38 && null !== currentSelectedItem.previousSibling) {
+            console.log('[SPOTLINK DEBUG] Moving selection UP');
             let radioDown = currentSelectedItem.previousSibling.querySelector('input[name="sl_choice"]');
             radioDown.checked = true;
         }
@@ -93,41 +124,83 @@ document.onkeydown=function(e){
         return;
     }
 
-    const cmdKey = 91
+    const cmdKey = 91; // Cmd on Mac, Ctrl on Windows/Linux
+    const ctrlKey = 17; // Ctrl key
 
-    // Only trigger popup if last key is shift
-    if (lastKey !== cmdKey || currentKey !== activateKey) {
+    // Check if user is holding Cmd/Ctrl while pressing the activation key
+    const isModifierPressed = e.metaKey || e.ctrlKey;
+    
+    console.log('[SPOTLINK DEBUG] Checking activation condition:');
+    console.log('[SPOTLINK DEBUG] - currentKey:', currentKey, '(should be', activateKey, ')');
+    console.log('[SPOTLINK DEBUG] - metaKey (Cmd):', e.metaKey);
+    console.log('[SPOTLINK DEBUG] - ctrlKey:', e.ctrlKey);
+    console.log('[SPOTLINK DEBUG] - isModifierPressed:', isModifierPressed);
+    console.log('[SPOTLINK DEBUG] - currentKey === activateKey:', currentKey === activateKey);
+    
+    // Trigger if activation key is pressed while holding Cmd/Ctrl
+    if (currentKey === activateKey && isModifierPressed) {
+        console.log('[SPOTLINK DEBUG] 🎯 ACTIVATION TRIGGERED! Calling slInit()');
+        slInit();
         lastKey = currentKey;
         return;
     }
 
-    slInit();
+    console.log('[SPOTLINK DEBUG] Activation condition NOT met - updating lastKey and returning');
+    lastKey = currentKey;
 };
 
-function slInit() {
+async function slInit() {
+    console.log('[SPOTLINK DEBUG] 🚀 slInit() called');
+    console.log('[SPOTLINK DEBUG] - window.self === window.top:', window.self === window.top);
+    console.log('[SPOTLINK DEBUG] - document.hidden:', document.hidden);
+    
     /**
      * If in iframe
      */
     if (window.self !== window.top) {
-        chrome.storage.sync.set({
-            eventShowSearchBar: true
-        });
+        console.log('[SPOTLINK DEBUG] Running in iframe - setting eventShowSearchBar flag');
+        try {
+            await browserAPI.storage.sync.set({
+                eventShowSearchBar: true
+            });
+            console.log('[SPOTLINK DEBUG] Successfully set eventShowSearchBar flag');
+        } catch (error) {
+            console.error('[SPOTLINK DEBUG] Storage error in iframe:', error);
+        }
     }
     /**
      * If outside iframe and tab is active
      */
     else if (!document.hidden) {
-
-        chrome.storage.sync.get(settings => {
+        console.log('[SPOTLINK DEBUG] Running in main frame and tab is active');
+        try {
+            console.log('[SPOTLINK DEBUG] Loading settings from storage...');
+            const settings = await browserAPI.storage.sync.get({});
+            console.log('[SPOTLINK DEBUG] Retrieved settings:', settings);
             let latestUsedShortcuts = settings["latestUsedShortcuts"] ? settings["latestUsedShortcuts"] : [];
+            console.log('[SPOTLINK DEBUG] Latest used shortcuts:', latestUsedShortcuts);
+            
+            console.log('[SPOTLINK DEBUG] Calling showSearchBar()...');
             showSearchBar();
+            console.log('[SPOTLINK DEBUG] Calling setShortcuts()...');
             setShortcuts(latestUsedShortcuts);
+            console.log('[SPOTLINK DEBUG] Calling fillResultBar()...');
             fillResultBar();
-        });
+            console.log('[SPOTLINK DEBUG] ✅ slInit() completed successfully');
+        } catch (error) {
+            console.error('[SPOTLINK DEBUG] Storage error in main frame:', error);
+            console.log('[SPOTLINK DEBUG] Falling back to default behavior');
+            showSearchBar();
+            setShortcuts([]);
+            fillResultBar();
+        }
+    } else {
+        console.log('[SPOTLINK DEBUG] Tab is hidden - not initializing');
     }
 }
 
 function showSearchBar() {
+    console.log('[SPOTLINK DEBUG] 📋 showSearchBar() called');
     cancelSearchBar();
     let e = document.createElement('form');
     e.id = 'sl_wrapper';
@@ -135,14 +208,23 @@ function showSearchBar() {
         '<div id="sl_search"><input id="sl_search_input" placeholder="Spotlink Search" autocomplete="off" /></div>' +
         '<ul class="sl_grid" id="sl_result" ></ul>';
 
-
+    console.log('[SPOTLINK DEBUG] Created search bar element');
     document.getElementsByTagName('body')[0].appendChild(e);
-    e.addEventListener('submit', function(event){event.preventDefault();doSearch()});
+    console.log('[SPOTLINK DEBUG] Appended search bar to body');
+    
+    e.addEventListener('submit', function(event){
+        console.log('[SPOTLINK DEBUG] Search form submitted');
+        event.preventDefault();
+        doSearch();
+    });
 
     let input = document.getElementById("sl_search_input");
     input.oninput = fillResultBar;
+    console.log('[SPOTLINK DEBUG] Set up input event listener');
+    
     setTimeout(function(){
         input.focus();
+        console.log('[SPOTLINK DEBUG] Search input focused');
     }, 300);
 }
 
@@ -222,28 +304,41 @@ function getCurrentPageLatestUsed(anchorElements, latestUsed) {
     return currentPageLatestUsed;
 }
 
-function setLatestUsedShortcuts(element) {
+async function setLatestUsedShortcuts(element) {
+    console.log('[SPOTLINK DEBUG] 💾 setLatestUsedShortcuts() called with element:', element);
+    
     if (typeof element === 'undefined' || element.innerText.length < 1) {
-        console.info('element niet toegevoegd:');
-        console.info(element);
+        console.log('[SPOTLINK DEBUG] ❌ Element invalid - not adding to shortcuts');
+        console.info('element niet toegevoegd:', element);
         return;
     }
 
-    chrome.storage.sync.get(settings => {
+    const elementTitle = getTitleFromElement(element).toLowerCase();
+    console.log('[SPOTLINK DEBUG] Element title:', elementTitle);
+
+    try {
+        console.log('[SPOTLINK DEBUG] Loading current shortcuts from storage...');
+        const settings = await browserAPI.storage.sync.get({});
         let latestUsedShortcuts = settings["latestUsedShortcuts"] ? settings["latestUsedShortcuts"] : [];
+        console.log('[SPOTLINK DEBUG] Current shortcuts:', latestUsedShortcuts);
+        
         let newLatestUsedShortcuts = [];
 
         for (let i = 0; i < latestUsedShortcuts.length; i++) {
             let alias = latestUsedShortcuts[i];
-            if (alias !== getTitleFromElement(element).toLowerCase() && mustKeepLatestUsedShortcut(latestUsedShortcuts, i)) {
+            if (alias !== elementTitle && mustKeepLatestUsedShortcut(latestUsedShortcuts, i)) {
                 newLatestUsedShortcuts.push(alias);
             }
         }
-        newLatestUsedShortcuts.push(getTitleFromElement(element).toLowerCase());
+        newLatestUsedShortcuts.push(elementTitle);
 
+        console.log('[SPOTLINK DEBUG] New shortcuts array:', newLatestUsedShortcuts);
         latestUsedShortcuts = newLatestUsedShortcuts;
-        chrome.storage.sync.set({latestUsedShortcuts});
-    });
+        await browserAPI.storage.sync.set({latestUsedShortcuts});
+        console.log('[SPOTLINK DEBUG] ✅ Successfully saved shortcuts to storage');
+    } catch (error) {
+        console.error('[SPOTLINK DEBUG] Storage error in setLatestUsedShortcuts:', error);
+    }
 }
 
 /**
@@ -357,7 +452,10 @@ function cancelSearchBar() {
 }
 
 function doSearch() {
+    console.log('[SPOTLINK DEBUG] 🔍 doSearch() called');
     let selected = document.querySelector('input[name="sl_choice"]:checked');
+    console.log('[SPOTLINK DEBUG] Selected element:', selected);
+    console.log('[SPOTLINK DEBUG] Selected value:', selected ? selected.value : 'none');
 
     let key;
     for (let item in shortcuts) {
@@ -365,21 +463,33 @@ function doSearch() {
             key = item;
         }
     }
+    console.log('[SPOTLINK DEBUG] Found key:', key);
 
     let targetItem = shortcuts[key];
+    console.log('[SPOTLINK DEBUG] Target item:', targetItem);
 
     setLatestUsedShortcuts(targetItem.element);
 
     if (typeof targetItem.element !== 'undefined') {
+        console.log('[SPOTLINK DEBUG] Clicking element:', targetItem.element);
+        console.log('[SPOTLINK DEBUG] Element details:', {
+            tagName: targetItem.element.tagName,
+            href: targetItem.element.href,
+            innerText: targetItem.element.innerText,
+            className: targetItem.element.className
+        });
         targetItem.element.click();
+        console.log('[SPOTLINK DEBUG] ✅ Element clicked');
     } else {
-        console.log('element undefined to handle targetItem.element.click();')
+        console.log('[SPOTLINK DEBUG] ❌ Element undefined - cannot click');
     }
 
     if (typeof targetItem.custom_function !== 'undefined') {
+        console.log('[SPOTLINK DEBUG] Executing custom function');
         targetItem.custom_function();
     }
 
+    console.log('[SPOTLINK DEBUG] Canceling search bar');
     cancelSearchBar();
 }
 

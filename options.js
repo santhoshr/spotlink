@@ -1,8 +1,20 @@
-// Saves options to chrome.storage
-function save_options() {
-    chrome.storage.sync.set({
-        activateKey: document.getElementById('activate_key').value
-    }, function() {
+// Saves options to browser storage
+async function save_options() {
+    const keyValue = document.getElementById('activate_key').value;
+    console.log('[SPOTLINK DEBUG] save_options() called');
+    console.log('[SPOTLINK DEBUG] Attempting to save activateKey:', keyValue);
+    
+    try {
+        await browserAPI.storage.sync.set({
+            activateKey: keyValue
+        });
+        
+        console.log('[SPOTLINK DEBUG] Successfully saved activateKey to storage:', keyValue);
+        
+        // Verify the save by reading it back
+        const verification = await browserAPI.storage.sync.get({ activateKey: 'not_found' });
+        console.log('[SPOTLINK DEBUG] Verification read from storage:', verification);
+        
         // Update status to let user know options were saved.
         let status = document.getElementById('status');
         status.textContent = 'Options saved';
@@ -10,28 +22,57 @@ function save_options() {
         setTimeout(function() {
             status.textContent = '';
         }, 2000);
-    });
+    } catch (error) {
+        console.error('[SPOTLINK DEBUG] Storage save error:', error);
+        let status = document.getElementById('status');
+        status.textContent = 'Error saving options';
+    }
 }
 
 // Restores select box and checkbox state using the preferences
-// stored in chrome.storage.
-function restore_options() {
+// stored in browser storage.
+async function restore_options() {
+    console.log('[SPOTLINK DEBUG] restore_options() called');
 
     document.getElementById('key_press').addEventListener('click', function () {
+        console.log('[SPOTLINK DEBUG] Key press button clicked - waiting for key input');
         document.getElementById('status').textContent = 'Now press a key';
     });
 
-    chrome.storage.sync.get({
-        activateKey: '17'
-    }, function(items) {
+    try {
+        console.log('[SPOTLINK DEBUG] Attempting to read activateKey from storage');
+        const items = await browserAPI.storage.sync.get({
+            activateKey: '17'
+        });
+        console.log('[SPOTLINK DEBUG] Retrieved from storage:', items);
+        console.log('[SPOTLINK DEBUG] Setting activate_key input to:', items.activateKey);
         document.getElementById('activate_key').value = items.activateKey;
-    });
+    } catch (error) {
+        console.error('[SPOTLINK DEBUG] Storage restore error:', error);
+        console.log('[SPOTLINK DEBUG] Using default fallback key: 17');
+        document.getElementById('activate_key').value = '17'; // Default fallback
+    }
 }
 document.addEventListener('DOMContentLoaded', restore_options);
 document.getElementById('save').addEventListener('click', save_options);
 
 document.onkeydown=function(e) {
+    console.log('[SPOTLINK DEBUG] Key pressed in options page');
+    console.log('[SPOTLINK DEBUG] Key event details:', {
+        key: e.key,
+        keyCode: e.keyCode,
+        which: e.which,
+        code: e.code,
+        ctrlKey: e.ctrlKey,
+        metaKey: e.metaKey,
+        shiftKey: e.shiftKey,
+        altKey: e.altKey
+    });
+    
     document.getElementById('activate_key').value = e.which;
     document.getElementById('status').textContent = 'Selected key id: ' + e.which;
     document.getElementById('save').style.display = 'block';
+    
+    console.log('[SPOTLINK DEBUG] Updated activate_key input to:', e.which);
+    console.log('[SPOTLINK DEBUG] Save button now visible');
 };
