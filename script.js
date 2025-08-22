@@ -77,13 +77,13 @@ document.onkeydown=async function(e){
     
     try {
         const items = await browserAPI.storage.sync.get({
-            activateKey: '91'
+            activateKey: '59'
         });
         activateKey = parseInt(items.activateKey);
         console.log('[SPOTLINK DEBUG] Retrieved activateKey from storage:', activateKey);
     } catch (error) {
         console.error('[SPOTLINK DEBUG] Storage error:', error);
-        activateKey = 91; // Default fallback
+        activateKey = 59; // Default fallback
         console.log('[SPOTLINK DEBUG] Using default activateKey:', activateKey);
     }
 
@@ -204,9 +204,10 @@ function showSearchBar() {
     cancelSearchBar();
     let e = document.createElement('form');
     e.id = 'sl_wrapper';
+    e.style.cssText = 'position: fixed !important; z-index: 99999999999999 !important; width: 300px !important; background-color: rgba(236, 236, 236, 0.9) !important; box-shadow: 0px 35px 50px -15px #000000a3 !important; top: auto !important; bottom: 30px !important; right: 30px !important; border: 1px solid #e1e0e0 !important; border-radius: 10px !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box !important;';
     e.innerHTML =
-        '<div id="sl_search"><input id="sl_search_input" placeholder="Spotlink Search" autocomplete="off" /></div>' +
-        '<ul class="sl_grid" id="sl_result" ></ul>';
+        '<div id="sl_search" style="margin: 0 !important; padding: 10px !important; box-sizing: border-box !important; width: 100% !important; overflow: hidden !important;"><input id="sl_search_input" placeholder="Spotlink Search" autocomplete="off" style="width: 278px !important; margin: 0 !important; padding: 5px !important; font-size: 13px !important; background-color: transparent !important; border: none !important; font-weight: 700 !important; box-sizing: border-box !important; color: rgb(51, 51, 51) !important; cursor: text !important; display: block !important; font-family: Roboto Condensed, sans-serif !important; height: 28px !important; line-height: 18.5714px !important; text-align: left !important; -webkit-appearance: none !important; -moz-appearance: none !important; appearance: none !important; outline: none !important;" /></div>' +
+        '<ul class="sl_grid" id="sl_result" style="list-style-type: none !important; padding: 10px !important; margin: 0 !important; border-top: 1px gray solid !important; box-sizing: border-box !important;"></ul>';
 
     console.log('[SPOTLINK DEBUG] Created search bar element');
     document.getElementsByTagName('body')[0].appendChild(e);

@@ -42,7 +42,7 @@ async function restore_options() {
     try {
         console.log('[SPOTLINK DEBUG] Attempting to read activateKey from storage');
         const items = await browserAPI.storage.sync.get({
-            activateKey: '17'
+            activateKey: '59'
         });
         console.log('[SPOTLINK DEBUG] Retrieved from storage:', items);
         console.log('[SPOTLINK DEBUG] Setting activate_key input to:', items.activateKey);
@@ -50,7 +50,7 @@ async function restore_options() {
     } catch (error) {
         console.error('[SPOTLINK DEBUG] Storage restore error:', error);
         console.log('[SPOTLINK DEBUG] Using default fallback key: 17');
-        document.getElementById('activate_key').value = '17'; // Default fallback
+        document.getElementById('activate_key').value = '59'; // Default fallback
     }
 }
 document.addEventListener('DOMContentLoaded', restore_options);
