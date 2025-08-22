@@ -77,21 +77,21 @@ document.onkeydown=async function(e){
     
     try {
         const items = await browserAPI.storage.sync.get({
-            activateKey: '59'
+            activateKey: 'Semicolon'
         });
-        activateKey = parseInt(items.activateKey);
+        activateKey = items.activateKey;
         console.log('[SPOTLINK DEBUG] Retrieved activateKey from storage:', activateKey);
     } catch (error) {
         console.error('[SPOTLINK DEBUG] Storage error:', error);
-        activateKey = 59; // Default fallback
+        activateKey = 'Semicolon'; // Default fallback
         console.log('[SPOTLINK DEBUG] Using default activateKey:', activateKey);
     }
 
-    let currentKey = e.which;
-    console.log('[SPOTLINK DEBUG] Current key:', currentKey, 'Last key:', lastKey, 'Activate key:', activateKey);
+    let currentKey = e.code;
+    console.log('[SPOTLINK DEBUG] Current key:', currentKey, 'Key code:', e.which, 'Last key:', lastKey, 'Activate key:', activateKey);
 
     /* if event is esc */
-    if (currentKey === 27) {
+    if (e.code === 'Escape' || e.which === 27) {
         console.log('[SPOTLINK DEBUG] ESC key pressed - canceling search bar');
         cancelSearchBar();
         lastKey = currentKey;
@@ -100,24 +100,23 @@ document.onkeydown=async function(e){
 
     /* nav results */
     if (typeof document.querySelector('input[name="sl_choice"]:checked') !== 'undefined' &&
-        currentKey === 40 ||
-        currentKey === 38
+        (e.code === 'ArrowDown' || e.code === 'ArrowUp')
     ) {
-        console.log('[SPOTLINK DEBUG] Navigation key pressed:', currentKey === 40 ? 'DOWN' : 'UP');
+        console.log('[SPOTLINK DEBUG] Navigation key pressed:', e.code === 'ArrowDown' ? 'DOWN' : 'UP');
         let currentSelectedItem = document.querySelector('input[name="sl_choice"]:checked').parentElement;
 
-        /* up */
-        if (currentKey === 40 && null !== currentSelectedItem.nextSibling) {
+        /* down */
+        if (e.code === 'ArrowDown' && null !== currentSelectedItem.nextSibling) {
             console.log('[SPOTLINK DEBUG] Moving selection DOWN');
-            let radioUp = currentSelectedItem.nextSibling.querySelector('input[name="sl_choice"]');
-            radioUp.checked = true;
+            let radioDown = currentSelectedItem.nextSibling.querySelector('input[name="sl_choice"]');
+            radioDown.checked = true;
         }
 
-        /* down */
-        if (currentKey === 38 && null !== currentSelectedItem.previousSibling) {
+        /* up */
+        if (e.code === 'ArrowUp' && null !== currentSelectedItem.previousSibling) {
             console.log('[SPOTLINK DEBUG] Moving selection UP');
-            let radioDown = currentSelectedItem.previousSibling.querySelector('input[name="sl_choice"]');
-            radioDown.checked = true;
+            let radioUp = currentSelectedItem.previousSibling.querySelector('input[name="sl_choice"]');
+            radioUp.checked = true;
         }
 
         lastKey = currentKey;
@@ -221,7 +220,17 @@ function showSearchBar() {
 
     let input = document.getElementById("sl_search_input");
     input.oninput = fillResultBar;
-    console.log('[SPOTLINK DEBUG] Set up input event listener');
+    
+    // Add Enter key handler for Chrome compatibility
+    input.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.keyCode === 13) {
+            console.log('[SPOTLINK DEBUG] Enter key pressed in input - triggering doSearch()');
+            event.preventDefault();
+            doSearch();
+        }
+    });
+    
+    console.log('[SPOTLINK DEBUG] Set up input event listeners');
     
     setTimeout(function(){
         input.focus();

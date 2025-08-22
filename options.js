@@ -42,7 +42,7 @@ async function restore_options() {
     try {
         console.log('[SPOTLINK DEBUG] Attempting to read activateKey from storage');
         const items = await browserAPI.storage.sync.get({
-            activateKey: '59'
+            activateKey: 'Semicolon'
         });
         console.log('[SPOTLINK DEBUG] Retrieved from storage:', items);
         console.log('[SPOTLINK DEBUG] Setting activate_key input to:', items.activateKey);
@@ -50,7 +50,7 @@ async function restore_options() {
     } catch (error) {
         console.error('[SPOTLINK DEBUG] Storage restore error:', error);
         console.log('[SPOTLINK DEBUG] Using default fallback key: 17');
-        document.getElementById('activate_key').value = '59'; // Default fallback
+        document.getElementById('activate_key').value = 'Semicolon'; // Default fallback
     }
 }
 document.addEventListener('DOMContentLoaded', restore_options);
@@ -69,10 +69,13 @@ document.onkeydown=function(e) {
         altKey: e.altKey
     });
     
-    document.getElementById('activate_key').value = e.which;
-    document.getElementById('status').textContent = 'Selected key id: ' + e.which;
+    // Use the standardized code property for cross-browser compatibility
+    const keyCode = e.code || `Key${e.key.toUpperCase()}` || `Digit${e.key}` || e.which.toString();
+    
+    document.getElementById('activate_key').value = keyCode;
+    document.getElementById('status').textContent = 'Selected key: ' + e.key + ' (Code: ' + keyCode + ')';
     document.getElementById('save').style.display = 'block';
     
-    console.log('[SPOTLINK DEBUG] Updated activate_key input to:', e.which);
+    console.log('[SPOTLINK DEBUG] Updated activate_key input to:', keyCode);
     console.log('[SPOTLINK DEBUG] Save button now visible');
 };
