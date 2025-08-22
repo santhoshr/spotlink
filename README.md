@@ -4,7 +4,7 @@ Navigate the internet without using your mouse. Type to search on the page and t
 
 ## Cross-Browser Support
 
-This extension now works with both **Chrome** and **Firefox**!
+This extension now works with **Chrome**, **Firefox**, and **Safari**!
 
 ## Installation
 
@@ -20,6 +20,22 @@ This extension now works with both **Chrome** and **Firefox**!
 3. Open Firefox and go to `about:debugging`
 4. Click "This Firefox"
 5. Click "Load Temporary Add-on" and select the `manifest.json` file
+
+### Safari (macOS only)
+
+**Using Build Script (Recommended):**
+1. Run `npm run build` to generate Safari-ready package
+2. Use Safari Web Extensions Converter: `xcrun safari-web-extension-converter build/safari`
+3. Follow Xcode prompts to create and build the extension project
+4. Enable the extension in Safari Preferences > Extensions
+
+**Manual Setup:**
+1. Rename `manifest.json` to `manifest_v3.json`
+2. Rename `manifest_safari.json` to `manifest.json`
+3. Use Safari Web Extensions Converter: `xcrun safari-web-extension-converter .`
+4. Build the generated Xcode project
+
+**Note:** Safari requires Xcode and may need an Apple Developer account for distribution.
 
 ## How to Use
 
@@ -48,6 +64,7 @@ This extension now works with both **Chrome** and **Firefox**!
 
 - **Chrome**: Version 88+ (Manifest V3)
 - **Firefox**: Version 109+ (Manifest V2)
+- **Safari**: Version 14+ (Manifest V2, requires macOS 11+)
 - **Edge**: Version 88+ (Chromium-based, uses Manifest V3)
 
 ## Original Chrome Web Store

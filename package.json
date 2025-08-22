@@ -12,6 +12,7 @@
     "browser-extension",
     "chrome-extension",
     "firefox-addon",
+    "safari-extension",
     "mouseless-browsing",
     "keyboard-navigation",
     "accessibility"

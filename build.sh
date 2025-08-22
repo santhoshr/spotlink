@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Spotlink Extension Build Script
-# Generates installable packages for Chrome and Firefox
+# Generates installable packages for Chrome, Firefox, and Safari
 
 set -e
 
@@ -18,6 +18,7 @@ VERSION=$(grep '"version"' manifest.json | sed 's/.*"version": *"\([^"]*\)".*/\1
 BUILD_DIR="build"
 CHROME_DIR="$BUILD_DIR/chrome"
 FIREFOX_DIR="$BUILD_DIR/firefox"
+SAFARI_DIR="$BUILD_DIR/safari"
 DIST_DIR="dist"
 
 echo -e "${BLUE}🚀 Building Spotlink Extension v$VERSION${NC}"
@@ -26,7 +27,7 @@ echo "=================================================="
 # Clean previous builds
 echo -e "${YELLOW}🧹 Cleaning previous builds...${NC}"
 rm -rf "$BUILD_DIR" "$DIST_DIR"
-mkdir -p "$BUILD_DIR" "$CHROME_DIR" "$FIREFOX_DIR" "$DIST_DIR"
+mkdir -p "$BUILD_DIR" "$CHROME_DIR" "$FIREFOX_DIR" "$SAFARI_DIR" "$DIST_DIR"
 
 # Files to include in both builds
 FILES_TO_COPY=(
@@ -74,6 +75,12 @@ copy_files "$FIREFOX_DIR"
 cp manifest_v2.json "$FIREFOX_DIR/manifest.json"
 echo "  ✓ Using Manifest V2"
 
+# Build Safari version (Manifest V2)
+echo -e "${GREEN}🏗️  Building Safari version (Manifest V2)...${NC}"
+copy_files "$SAFARI_DIR"
+cp manifest_safari.json "$SAFARI_DIR/manifest.json"
+echo "  ✓ Using Safari-specific Manifest V2"
+
 # Check if zip is available
 if ! command -v zip &> /dev/null; then
     echo -e "${RED}❌ Error: zip command not found. Please install zip utility.${NC}"
@@ -93,6 +100,13 @@ cd "$FIREFOX_DIR"
 zip -r "../../$DIST_DIR/${EXTENSION_NAME}-firefox-v${VERSION}.xpi" . -x "*.DS_Store*" "*/.*"
 cd - > /dev/null
 echo "  ✓ Created ${EXTENSION_NAME}-firefox-v${VERSION}.xpi"
+
+# Create Safari package (.zip)
+echo -e "${GREEN}📦 Creating Safari package...${NC}"
+cd "$SAFARI_DIR"
+zip -r "../../$DIST_DIR/${EXTENSION_NAME}-safari-v${VERSION}.zip" . -x "*.DS_Store*" "*/.*"
+cd - > /dev/null
+echo "  ✓ Created ${EXTENSION_NAME}-safari-v${VERSION}.zip"
 
 # Create source code archive
 echo -e "${GREEN}📦 Creating source code archive...${NC}"
@@ -138,6 +152,22 @@ cat > "$DIST_DIR/INSTALLATION.md" << EOF
 2. Enable "Developer mode"
 3. Click "Load unpacked" and select the \`chrome\` folder
 
+### Safari Installation (macOS only)
+
+#### Method 1: Safari Web Extensions Converter
+1. Install Xcode from the Mac App Store
+2. Run: \`xcrun safari-web-extension-converter build/safari\`
+3. Follow the prompts to create an Xcode project
+4. Build and run the project in Xcode
+5. Enable the extension in Safari Preferences > Extensions
+
+#### Method 2: Developer Certificate (Advanced)
+1. Enroll in Apple Developer Program
+2. Create and install developer certificate
+3. Load the extension folder in Safari Developer menu
+
+**Note:** Safari requires code signing for production use. For development, enable "Allow Unsigned Extensions" in Safari's Develop menu.
+
 ### Usage
 
 1. Go to the extension options and set your preferred activation key combination
@@ -164,6 +194,7 @@ echo -e "${BLUE}📊 Build Summary:${NC}"
 echo "  Version: $VERSION"
 echo "  Chrome package: $DIST_DIR/${EXTENSION_NAME}-chrome-v${VERSION}.zip"
 echo "  Firefox package: $DIST_DIR/${EXTENSION_NAME}-firefox-v${VERSION}.xpi"
+echo "  Safari package: $DIST_DIR/${EXTENSION_NAME}-safari-v${VERSION}.zip"
 echo "  Source archive: $DIST_DIR/${EXTENSION_NAME}-source-v${VERSION}.zip"
 echo "  Installation guide: $DIST_DIR/INSTALLATION.md"
 echo ""
@@ -174,6 +205,7 @@ echo -e "${GREEN}🎉 Ready for distribution!${NC}"
 echo ""
 echo -e "${BLUE}Next steps:${NC}"
 echo "  • Test the packages on different browsers"
-echo "  • For Chrome Web Store: Upload the .zip file"
+echo "  • For Chrome Web Store: Upload the chrome .zip file"
 echo "  • For Firefox Add-ons: Submit the .xpi file (requires signing)"
+echo "  • For Safari App Store: Use safari .zip with Xcode (requires Apple Developer account)"
 echo "  • For local installation: Follow instructions in INSTALLATION.md"

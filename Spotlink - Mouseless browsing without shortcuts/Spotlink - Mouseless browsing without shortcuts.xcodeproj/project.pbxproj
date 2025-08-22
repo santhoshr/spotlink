@@ -1,0 +1,985 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6E57A1AA2E58EFC700A5EB18 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A1A92E58EFC700A5EB18 /* AppDelegate.swift */; };
+		6E57A1AC2E58EFC700A5EB18 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A1AB2E58EFC700A5EB18 /* SceneDelegate.swift */; };
+		6E57A1AF2E58EFC700A5EB18 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1AD2E58EFC700A5EB18 /* LaunchScreen.storyboard */; };
+		6E57A1B22E58EFC700A5EB18 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1B02E58EFC700A5EB18 /* Main.storyboard */; };
+		6E57A1BB2E58EFC700A5EB18 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A1BA2E58EFC700A5EB18 /* AppDelegate.swift */; };
+		6E57A1BE2E58EFC700A5EB18 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1BC2E58EFC700A5EB18 /* Main.storyboard */; };
+		6E57A1C62E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6E57A1C52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6E57A1D02E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6E57A1CF2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6E57A1D62E58EFC700A5EB18 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1992E58EFC600A5EB18 /* Main.html */; };
+		6E57A1D72E58EFC700A5EB18 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1992E58EFC600A5EB18 /* Main.html */; };
+		6E57A1D82E58EFC700A5EB18 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19B2E58EFC600A5EB18 /* Icon.png */; };
+		6E57A1D92E58EFC700A5EB18 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19B2E58EFC600A5EB18 /* Icon.png */; };
+		6E57A1DA2E58EFC700A5EB18 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19C2E58EFC600A5EB18 /* Style.css */; };
+		6E57A1DB2E58EFC700A5EB18 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19C2E58EFC600A5EB18 /* Style.css */; };
+		6E57A1DC2E58EFC700A5EB18 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19D2E58EFC600A5EB18 /* Script.js */; };
+		6E57A1DD2E58EFC700A5EB18 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19D2E58EFC600A5EB18 /* Script.js */; };
+		6E57A1DE2E58EFC700A5EB18 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A19E2E58EFC600A5EB18 /* ViewController.swift */; };
+		6E57A1DF2E58EFC700A5EB18 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A19E2E58EFC600A5EB18 /* ViewController.swift */; };
+		6E57A1E02E58EFC700A5EB18 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19F2E58EFC700A5EB18 /* Assets.xcassets */; };
+		6E57A1E12E58EFC700A5EB18 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A19F2E58EFC700A5EB18 /* Assets.xcassets */; };
+		6E57A1E22E58EFC700A5EB18 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A1A12E58EFC700A5EB18 /* SafariWebExtensionHandler.swift */; };
+		6E57A1E32E58EFC700A5EB18 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E57A1A12E58EFC700A5EB18 /* SafariWebExtensionHandler.swift */; };
+		6E57A1FF2E58EFC700A5EB18 /* browser-polyfill.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F52E58EFC700A5EB18 /* browser-polyfill.js */; };
+		6E57A2002E58EFC700A5EB18 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F62E58EFC700A5EB18 /* LICENSE */; };
+		6E57A2012E58EFC700A5EB18 /* sl_icon in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F72E58EFC700A5EB18 /* sl_icon */; };
+		6E57A2022E58EFC700A5EB18 /* options.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F82E58EFC700A5EB18 /* options.js */; };
+		6E57A2032E58EFC700A5EB18 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F92E58EFC700A5EB18 /* README.md */; };
+		6E57A2042E58EFC700A5EB18 /* script.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FA2E58EFC700A5EB18 /* script.js */; };
+		6E57A2052E58EFC700A5EB18 /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FB2E58EFC700A5EB18 /* style.css */; };
+		6E57A2062E58EFC700A5EB18 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FC2E58EFC700A5EB18 /* manifest.json */; };
+		6E57A2072E58EFC700A5EB18 /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FD2E58EFC700A5EB18 /* options.html */; };
+		6E57A2082E58EFC700A5EB18 /* storage.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FE2E58EFC700A5EB18 /* storage.js */; };
+		6E57A2092E58EFC700A5EB18 /* browser-polyfill.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F52E58EFC700A5EB18 /* browser-polyfill.js */; };
+		6E57A20A2E58EFC700A5EB18 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F62E58EFC700A5EB18 /* LICENSE */; };
+		6E57A20B2E58EFC700A5EB18 /* sl_icon in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F72E58EFC700A5EB18 /* sl_icon */; };
+		6E57A20C2E58EFC700A5EB18 /* options.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F82E58EFC700A5EB18 /* options.js */; };
+		6E57A20D2E58EFC700A5EB18 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1F92E58EFC700A5EB18 /* README.md */; };
+		6E57A20E2E58EFC700A5EB18 /* script.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FA2E58EFC700A5EB18 /* script.js */; };
+		6E57A20F2E58EFC700A5EB18 /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FB2E58EFC700A5EB18 /* style.css */; };
+		6E57A2102E58EFC700A5EB18 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FC2E58EFC700A5EB18 /* manifest.json */; };
+		6E57A2112E58EFC700A5EB18 /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FD2E58EFC700A5EB18 /* options.html */; };
+		6E57A2122E58EFC700A5EB18 /* storage.js in Resources */ = {isa = PBXBuildFile; fileRef = 6E57A1FE2E58EFC700A5EB18 /* storage.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6E57A1C72E58EFC700A5EB18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E57A1932E58EFC600A5EB18 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6E57A1C42E58EFC700A5EB18;
+			remoteInfo = "Spotlink - Mouseless browsing without shortcuts Extension (iOS)";
+		};
+		6E57A1D12E58EFC700A5EB18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E57A1932E58EFC600A5EB18 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6E57A1CE2E58EFC700A5EB18;
+			remoteInfo = "Spotlink - Mouseless browsing without shortcuts Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6E57A1E92E58EFC700A5EB18 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6E57A1C62E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1F02E58EFC700A5EB18 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6E57A1D02E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		6E57A19A2E58EFC600A5EB18 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		6E57A19B2E58EFC600A5EB18 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		6E57A19C2E58EFC600A5EB18 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		6E57A19D2E58EFC600A5EB18 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		6E57A19E2E58EFC600A5EB18 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		6E57A19F2E58EFC700A5EB18 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6E57A1A12E58EFC700A5EB18 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		6E57A1A62E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Spotlink - Mouseless browsing without shortcuts.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E57A1A92E58EFC700A5EB18 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6E57A1AB2E58EFC700A5EB18 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		6E57A1AE2E58EFC700A5EB18 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		6E57A1B12E58EFC700A5EB18 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		6E57A1B32E58EFC700A5EB18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6E57A1B82E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Spotlink - Mouseless browsing without shortcuts.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E57A1BA2E58EFC700A5EB18 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6E57A1BD2E58EFC700A5EB18 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		6E57A1BF2E58EFC700A5EB18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6E57A1C02E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Spotlink - Mouseless browsing without shortcuts.entitlements"; sourceTree = "<group>"; };
+		6E57A1C52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Spotlink - Mouseless browsing without shortcuts Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E57A1CA2E58EFC700A5EB18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6E57A1CF2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Spotlink - Mouseless browsing without shortcuts Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E57A1D42E58EFC700A5EB18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6E57A1D52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Spotlink - Mouseless browsing without shortcuts.entitlements"; sourceTree = "<group>"; };
+		6E57A1F52E58EFC700A5EB18 /* browser-polyfill.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "browser-polyfill.js"; path = "../../build/safari/browser-polyfill.js"; sourceTree = "<group>"; };
+		6E57A1F62E58EFC700A5EB18 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = ../../build/safari/LICENSE; sourceTree = "<group>"; };
+		6E57A1F72E58EFC700A5EB18 /* sl_icon */ = {isa = PBXFileReference; lastKnownFileType = folder; name = sl_icon; path = ../../build/safari/sl_icon; sourceTree = "<group>"; };
+		6E57A1F82E58EFC700A5EB18 /* options.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = options.js; path = ../../build/safari/options.js; sourceTree = "<group>"; };
+		6E57A1F92E58EFC700A5EB18 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../../build/safari/README.md; sourceTree = "<group>"; };
+		6E57A1FA2E58EFC700A5EB18 /* script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = script.js; path = ../../build/safari/script.js; sourceTree = "<group>"; };
+		6E57A1FB2E58EFC700A5EB18 /* style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = style.css; path = ../../build/safari/style.css; sourceTree = "<group>"; };
+		6E57A1FC2E58EFC700A5EB18 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../build/safari/manifest.json; sourceTree = "<group>"; };
+		6E57A1FD2E58EFC700A5EB18 /* options.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = options.html; path = ../../build/safari/options.html; sourceTree = "<group>"; };
+		6E57A1FE2E58EFC700A5EB18 /* storage.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = storage.js; path = ../../build/safari/storage.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6E57A1A32E58EFC700A5EB18 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1B52E58EFC700A5EB18 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1C22E58EFC700A5EB18 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1CC2E58EFC700A5EB18 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6E57A1922E58EFC600A5EB18 = {
+			isa = PBXGroup;
+			children = (
+				6E57A1972E58EFC600A5EB18 /* Shared (App) */,
+				6E57A1A02E58EFC700A5EB18 /* Shared (Extension) */,
+				6E57A1A82E58EFC700A5EB18 /* iOS (App) */,
+				6E57A1B92E58EFC700A5EB18 /* macOS (App) */,
+				6E57A1C92E58EFC700A5EB18 /* iOS (Extension) */,
+				6E57A1D32E58EFC700A5EB18 /* macOS (Extension) */,
+				6E57A1A72E58EFC700A5EB18 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6E57A1972E58EFC600A5EB18 /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A19E2E58EFC600A5EB18 /* ViewController.swift */,
+				6E57A19F2E58EFC700A5EB18 /* Assets.xcassets */,
+				6E57A1982E58EFC600A5EB18 /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		6E57A1982E58EFC600A5EB18 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1992E58EFC600A5EB18 /* Main.html */,
+				6E57A19B2E58EFC600A5EB18 /* Icon.png */,
+				6E57A19C2E58EFC600A5EB18 /* Style.css */,
+				6E57A19D2E58EFC600A5EB18 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6E57A1A02E58EFC700A5EB18 /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1F42E58EFC700A5EB18 /* Resources */,
+				6E57A1A12E58EFC700A5EB18 /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		6E57A1A72E58EFC700A5EB18 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1A62E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.app */,
+				6E57A1B82E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.app */,
+				6E57A1C52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */,
+				6E57A1CF2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6E57A1A82E58EFC700A5EB18 /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1A92E58EFC700A5EB18 /* AppDelegate.swift */,
+				6E57A1AB2E58EFC700A5EB18 /* SceneDelegate.swift */,
+				6E57A1AD2E58EFC700A5EB18 /* LaunchScreen.storyboard */,
+				6E57A1B02E58EFC700A5EB18 /* Main.storyboard */,
+				6E57A1B32E58EFC700A5EB18 /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		6E57A1B92E58EFC700A5EB18 /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1BA2E58EFC700A5EB18 /* AppDelegate.swift */,
+				6E57A1BC2E58EFC700A5EB18 /* Main.storyboard */,
+				6E57A1BF2E58EFC700A5EB18 /* Info.plist */,
+				6E57A1C02E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.entitlements */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		6E57A1C92E58EFC700A5EB18 /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1CA2E58EFC700A5EB18 /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		6E57A1D32E58EFC700A5EB18 /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1D42E58EFC700A5EB18 /* Info.plist */,
+				6E57A1D52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.entitlements */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		6E57A1F42E58EFC700A5EB18 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6E57A1F52E58EFC700A5EB18 /* browser-polyfill.js */,
+				6E57A1F62E58EFC700A5EB18 /* LICENSE */,
+				6E57A1F72E58EFC700A5EB18 /* sl_icon */,
+				6E57A1F82E58EFC700A5EB18 /* options.js */,
+				6E57A1F92E58EFC700A5EB18 /* README.md */,
+				6E57A1FA2E58EFC700A5EB18 /* script.js */,
+				6E57A1FB2E58EFC700A5EB18 /* style.css */,
+				6E57A1FC2E58EFC700A5EB18 /* manifest.json */,
+				6E57A1FD2E58EFC700A5EB18 /* options.html */,
+				6E57A1FE2E58EFC700A5EB18 /* storage.js */,
+			);
+			name = Resources;
+			path = "Shared (Extension)";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6E57A1A52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E57A1EA2E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts (iOS)" */;
+			buildPhases = (
+				6E57A1A22E58EFC700A5EB18 /* Sources */,
+				6E57A1A32E58EFC700A5EB18 /* Frameworks */,
+				6E57A1A42E58EFC700A5EB18 /* Resources */,
+				6E57A1E92E58EFC700A5EB18 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6E57A1C82E58EFC700A5EB18 /* PBXTargetDependency */,
+			);
+			name = "Spotlink - Mouseless browsing without shortcuts (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "Spotlink - Mouseless browsing without shortcuts (iOS)";
+			productReference = 6E57A1A62E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6E57A1B72E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E57A1F12E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts (macOS)" */;
+			buildPhases = (
+				6E57A1B42E58EFC700A5EB18 /* Sources */,
+				6E57A1B52E58EFC700A5EB18 /* Frameworks */,
+				6E57A1B62E58EFC700A5EB18 /* Resources */,
+				6E57A1F02E58EFC700A5EB18 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6E57A1D22E58EFC700A5EB18 /* PBXTargetDependency */,
+			);
+			name = "Spotlink - Mouseless browsing without shortcuts (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "Spotlink - Mouseless browsing without shortcuts (macOS)";
+			productReference = 6E57A1B82E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6E57A1C42E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E57A1E62E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts Extension (iOS)" */;
+			buildPhases = (
+				6E57A1C12E58EFC700A5EB18 /* Sources */,
+				6E57A1C22E58EFC700A5EB18 /* Frameworks */,
+				6E57A1C32E58EFC700A5EB18 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Spotlink - Mouseless browsing without shortcuts Extension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "Spotlink - Mouseless browsing without shortcuts Extension (iOS)";
+			productReference = 6E57A1C52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6E57A1CE2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E57A1ED2E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts Extension (macOS)" */;
+			buildPhases = (
+				6E57A1CB2E58EFC700A5EB18 /* Sources */,
+				6E57A1CC2E58EFC700A5EB18 /* Frameworks */,
+				6E57A1CD2E58EFC700A5EB18 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Spotlink - Mouseless browsing without shortcuts Extension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "Spotlink - Mouseless browsing without shortcuts Extension (macOS)";
+			productReference = 6E57A1CF2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6E57A1932E58EFC600A5EB18 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					6E57A1A52E58EFC700A5EB18 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					6E57A1B72E58EFC700A5EB18 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					6E57A1C42E58EFC700A5EB18 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					6E57A1CE2E58EFC700A5EB18 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = 6E57A1962E58EFC600A5EB18 /* Build configuration list for PBXProject "Spotlink - Mouseless browsing without shortcuts" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 6E57A1922E58EFC600A5EB18;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6E57A1A72E58EFC700A5EB18 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6E57A1A52E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts (iOS) */,
+				6E57A1B72E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts (macOS) */,
+				6E57A1C42E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension (iOS) */,
+				6E57A1CE2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6E57A1A42E58EFC700A5EB18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A1D82E58EFC700A5EB18 /* Icon.png in Resources */,
+				6E57A1AF2E58EFC700A5EB18 /* LaunchScreen.storyboard in Resources */,
+				6E57A1D62E58EFC700A5EB18 /* Main.html in Resources */,
+				6E57A1DC2E58EFC700A5EB18 /* Script.js in Resources */,
+				6E57A1E02E58EFC700A5EB18 /* Assets.xcassets in Resources */,
+				6E57A1B22E58EFC700A5EB18 /* Main.storyboard in Resources */,
+				6E57A1DA2E58EFC700A5EB18 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1B62E58EFC700A5EB18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A1D92E58EFC700A5EB18 /* Icon.png in Resources */,
+				6E57A1DB2E58EFC700A5EB18 /* Style.css in Resources */,
+				6E57A1BE2E58EFC700A5EB18 /* Main.storyboard in Resources */,
+				6E57A1DD2E58EFC700A5EB18 /* Script.js in Resources */,
+				6E57A1E12E58EFC700A5EB18 /* Assets.xcassets in Resources */,
+				6E57A1D72E58EFC700A5EB18 /* Main.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1C32E58EFC700A5EB18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A20B2E58EFC700A5EB18 /* sl_icon in Resources */,
+				6E57A20E2E58EFC700A5EB18 /* script.js in Resources */,
+				6E57A20F2E58EFC700A5EB18 /* style.css in Resources */,
+				6E57A20C2E58EFC700A5EB18 /* options.js in Resources */,
+				6E57A2102E58EFC700A5EB18 /* manifest.json in Resources */,
+				6E57A20D2E58EFC700A5EB18 /* README.md in Resources */,
+				6E57A20A2E58EFC700A5EB18 /* LICENSE in Resources */,
+				6E57A2092E58EFC700A5EB18 /* browser-polyfill.js in Resources */,
+				6E57A2122E58EFC700A5EB18 /* storage.js in Resources */,
+				6E57A2112E58EFC700A5EB18 /* options.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1CD2E58EFC700A5EB18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A2012E58EFC700A5EB18 /* sl_icon in Resources */,
+				6E57A2042E58EFC700A5EB18 /* script.js in Resources */,
+				6E57A2052E58EFC700A5EB18 /* style.css in Resources */,
+				6E57A2022E58EFC700A5EB18 /* options.js in Resources */,
+				6E57A2062E58EFC700A5EB18 /* manifest.json in Resources */,
+				6E57A2032E58EFC700A5EB18 /* README.md in Resources */,
+				6E57A2002E58EFC700A5EB18 /* LICENSE in Resources */,
+				6E57A1FF2E58EFC700A5EB18 /* browser-polyfill.js in Resources */,
+				6E57A2082E58EFC700A5EB18 /* storage.js in Resources */,
+				6E57A2072E58EFC700A5EB18 /* options.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6E57A1A22E58EFC700A5EB18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A1DE2E58EFC700A5EB18 /* ViewController.swift in Sources */,
+				6E57A1AA2E58EFC700A5EB18 /* AppDelegate.swift in Sources */,
+				6E57A1AC2E58EFC700A5EB18 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1B42E58EFC700A5EB18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A1DF2E58EFC700A5EB18 /* ViewController.swift in Sources */,
+				6E57A1BB2E58EFC700A5EB18 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1C12E58EFC700A5EB18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A1E22E58EFC700A5EB18 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E57A1CB2E58EFC700A5EB18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E57A1E32E58EFC700A5EB18 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6E57A1C82E58EFC700A5EB18 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E57A1C42E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension (iOS) */;
+			targetProxy = 6E57A1C72E58EFC700A5EB18 /* PBXContainerItemProxy */;
+		};
+		6E57A1D22E58EFC700A5EB18 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E57A1CE2E58EFC700A5EB18 /* Spotlink - Mouseless browsing without shortcuts Extension (macOS) */;
+			targetProxy = 6E57A1D12E58EFC700A5EB18 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		6E57A1992E58EFC600A5EB18 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6E57A19A2E58EFC600A5EB18 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		6E57A1AD2E58EFC700A5EB18 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6E57A1AE2E58EFC700A5EB18 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		6E57A1B02E58EFC700A5EB18 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6E57A1B12E58EFC700A5EB18 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		6E57A1BC2E58EFC700A5EB18 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6E57A1BD2E58EFC700A5EB18 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		6E57A1E42E58EFC700A5EB18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6E57A1E52E58EFC700A5EB18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		6E57A1E72E58EFC700A5EB18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts.Extension";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6E57A1E82E58EFC700A5EB18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts.Extension";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6E57A1EB2E58EFC700A5EB18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6E57A1EC2E58EFC700A5EB18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6E57A1EE2E58EFC700A5EB18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "macOS (Extension)/Spotlink - Mouseless browsing without shortcuts.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts.Extension";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6E57A1EF2E58EFC700A5EB18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "macOS (Extension)/Spotlink - Mouseless browsing without shortcuts.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts.Extension";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6E57A1F22E58EFC700A5EB18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "macOS (App)/Spotlink - Mouseless browsing without shortcuts.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6E57A1F32E58EFC700A5EB18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "macOS (App)/Spotlink - Mouseless browsing without shortcuts.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Spotlink - Mouseless browsing without shortcuts";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yourCompany.Spotlink---Mouseless-browsing-without-shortcuts";
+				PRODUCT_NAME = "Spotlink - Mouseless browsing without shortcuts";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6E57A1962E58EFC600A5EB18 /* Build configuration list for PBXProject "Spotlink - Mouseless browsing without shortcuts" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E57A1E42E58EFC700A5EB18 /* Debug */,
+				6E57A1E52E58EFC700A5EB18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E57A1E62E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E57A1E72E58EFC700A5EB18 /* Debug */,
+				6E57A1E82E58EFC700A5EB18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E57A1EA2E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E57A1EB2E58EFC700A5EB18 /* Debug */,
+				6E57A1EC2E58EFC700A5EB18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E57A1ED2E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E57A1EE2E58EFC700A5EB18 /* Debug */,
+				6E57A1EF2E58EFC700A5EB18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E57A1F12E58EFC700A5EB18 /* Build configuration list for PBXNativeTarget "Spotlink - Mouseless browsing without shortcuts (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E57A1F22E58EFC700A5EB18 /* Debug */,
+				6E57A1F32E58EFC700A5EB18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6E57A1932E58EFC600A5EB18 /* Project object */;
+}
