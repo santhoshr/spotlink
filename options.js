@@ -1,18 +1,18 @@
 // Saves options to browser storage
 async function save_options() {
-    const keyValue = document.getElementById('activate_key').value;
+    const keyCombo = document.getElementById('activate_key').value;
     console.log('[SPOTLINK DEBUG] save_options() called');
-    console.log('[SPOTLINK DEBUG] Attempting to save activateKey:', keyValue);
+    console.log('[SPOTLINK DEBUG] Attempting to save key combination:', keyCombo);
     
     try {
         await browserAPI.storage.sync.set({
-            activateKey: keyValue
+            activateKeyCombo: keyCombo
         });
         
-        console.log('[SPOTLINK DEBUG] Successfully saved activateKey to storage:', keyValue);
+        console.log('[SPOTLINK DEBUG] Successfully saved key combination to storage:', keyCombo);
         
         // Verify the save by reading it back
-        const verification = await browserAPI.storage.sync.get({ activateKey: 'not_found' });
+        const verification = await browserAPI.storage.sync.get({ activateKeyCombo: 'not_found' });
         console.log('[SPOTLINK DEBUG] Verification read from storage:', verification);
         
         // Update status to let user know options were saved.
@@ -36,20 +36,20 @@ async function restore_options() {
 
     document.getElementById('key_press').addEventListener('click', function () {
         console.log('[SPOTLINK DEBUG] Key press button clicked - waiting for key input');
-        document.getElementById('status').textContent = 'Now press a key';
+        document.getElementById('status').textContent = 'Now press a key combination';
     });
 
     try {
-        console.log('[SPOTLINK DEBUG] Attempting to read activateKey from storage');
+        console.log('[SPOTLINK DEBUG] Attempting to read activateKeyCombo from storage');
         const items = await browserAPI.storage.sync.get({
-            activateKey: 'Semicolon'
+            activateKeyCombo: 'Semicolon'
         });
         console.log('[SPOTLINK DEBUG] Retrieved from storage:', items);
-        console.log('[SPOTLINK DEBUG] Setting activate_key input to:', items.activateKey);
-        document.getElementById('activate_key').value = items.activateKey;
+        console.log('[SPOTLINK DEBUG] Setting activate_key input to:', items.activateKeyCombo);
+        document.getElementById('activate_key').value = items.activateKeyCombo;
     } catch (error) {
         console.error('[SPOTLINK DEBUG] Storage restore error:', error);
-        console.log('[SPOTLINK DEBUG] Using default fallback key: 17');
+        console.log('[SPOTLINK DEBUG] Using default fallback key combination');
         document.getElementById('activate_key').value = 'Semicolon'; // Default fallback
     }
 }
@@ -69,13 +69,33 @@ document.onkeydown=function(e) {
         altKey: e.altKey
     });
     
-    // Use the standardized code property for cross-browser compatibility
-    const keyCode = e.code || `Key${e.key.toUpperCase()}` || `Digit${e.key}` || e.which.toString();
+    // Build key combination string including modifiers
+    let modifiers = [];
+    if (e.ctrlKey) modifiers.push('Ctrl');
+    if (e.altKey) modifiers.push('Alt');
+    if (e.shiftKey) modifiers.push('Shift');
+    if (e.metaKey) modifiers.push('Meta');
     
-    document.getElementById('activate_key').value = keyCode;
-    document.getElementById('status').textContent = 'Selected key: ' + e.key + ' (Code: ' + keyCode + ')';
+    // Use the standardized code property for the main key
+    const mainKey = e.code || `Key${e.key.toUpperCase()}` || `Digit${e.key}` || e.which.toString();
+    
+    // Create the full key combination
+    const keyCombo = JSON.stringify({
+        key: mainKey,
+        ctrlKey: e.ctrlKey,
+        altKey: e.altKey,
+        shiftKey: e.shiftKey,
+        metaKey: e.metaKey
+    });
+    
+    // Create human-readable description
+    let description = modifiers.length > 0 ? modifiers.join(' + ') + ' + ' + e.key : e.key;
+    
+    document.getElementById('activate_key').value = keyCombo;
+    document.getElementById('status').textContent = 'Selected combination: ' + description;
     document.getElementById('save').style.display = 'block';
     
-    console.log('[SPOTLINK DEBUG] Updated activate_key input to:', keyCode);
+    console.log('[SPOTLINK DEBUG] Updated activate_key input to:', keyCombo);
+    console.log('[SPOTLINK DEBUG] Human readable:', description);
     console.log('[SPOTLINK DEBUG] Save button now visible');
 };

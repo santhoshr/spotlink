@@ -77,14 +77,14 @@ document.onkeydown=async function(e){
     
     try {
         const items = await browserAPI.storage.sync.get({
-            activateKey: 'Semicolon'
+            activateKeyCombo: 'Semicolon'
         });
-        activateKey = items.activateKey;
-        console.log('[SPOTLINK DEBUG] Retrieved activateKey from storage:', activateKey);
+        activateKey = items.activateKeyCombo;
+        console.log('[SPOTLINK DEBUG] Retrieved activateKeyCombo from storage:', activateKey);
     } catch (error) {
         console.error('[SPOTLINK DEBUG] Storage error:', error);
         activateKey = 'Semicolon'; // Default fallback
-        console.log('[SPOTLINK DEBUG] Using default activateKey:', activateKey);
+        console.log('[SPOTLINK DEBUG] Using default activateKeyCombo:', activateKey);
     }
 
     let currentKey = e.code;
@@ -123,21 +123,38 @@ document.onkeydown=async function(e){
         return;
     }
 
-    const cmdKey = 91; // Cmd on Mac, Ctrl on Windows/Linux
-    const ctrlKey = 17; // Ctrl key
-
-    // Check if user is holding Cmd/Ctrl while pressing the activation key
-    const isModifierPressed = e.metaKey || e.ctrlKey;
+    // Parse the stored key combination
+    let storedKeyCombo;
+    try {
+        storedKeyCombo = JSON.parse(activateKey);
+    } catch (error) {
+        // Fallback for old format or invalid JSON
+        storedKeyCombo = {
+            key: activateKey,
+            ctrlKey: false,
+            altKey: false,
+            shiftKey: false,
+            metaKey: false
+        };
+    }
     
     console.log('[SPOTLINK DEBUG] Checking activation condition:');
-    console.log('[SPOTLINK DEBUG] - currentKey:', currentKey, '(should be', activateKey, ')');
-    console.log('[SPOTLINK DEBUG] - metaKey (Cmd):', e.metaKey);
-    console.log('[SPOTLINK DEBUG] - ctrlKey:', e.ctrlKey);
-    console.log('[SPOTLINK DEBUG] - isModifierPressed:', isModifierPressed);
-    console.log('[SPOTLINK DEBUG] - currentKey === activateKey:', currentKey === activateKey);
+    console.log('[SPOTLINK DEBUG] - currentKey:', currentKey, '(should be', storedKeyCombo.key, ')');
+    console.log('[SPOTLINK DEBUG] - Current modifiers: Ctrl:', e.ctrlKey, 'Alt:', e.altKey, 'Shift:', e.shiftKey, 'Meta:', e.metaKey);
+    console.log('[SPOTLINK DEBUG] - Required modifiers: Ctrl:', storedKeyCombo.ctrlKey, 'Alt:', storedKeyCombo.altKey, 'Shift:', storedKeyCombo.shiftKey, 'Meta:', storedKeyCombo.metaKey);
     
-    // Trigger if activation key is pressed while holding Cmd/Ctrl
-    if (currentKey === activateKey && isModifierPressed) {
+    // Check if current key combination matches the stored combination
+    const keyMatches = currentKey === storedKeyCombo.key;
+    const modifiersMatch = e.ctrlKey === storedKeyCombo.ctrlKey && 
+                          e.altKey === storedKeyCombo.altKey && 
+                          e.shiftKey === storedKeyCombo.shiftKey && 
+                          e.metaKey === storedKeyCombo.metaKey;
+    
+    console.log('[SPOTLINK DEBUG] - keyMatches:', keyMatches);
+    console.log('[SPOTLINK DEBUG] - modifiersMatch:', modifiersMatch);
+    
+    // Trigger if the exact key combination matches
+    if (keyMatches && modifiersMatch) {
         console.log('[SPOTLINK DEBUG] 🎯 ACTIVATION TRIGGERED! Calling slInit()');
         slInit();
         lastKey = currentKey;
